@@ -1,0 +1,20 @@
+# Copyright 2025 New Vector Ltd.
+#
+# SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial
+# Please see LICENSE files in the repository root for full details.
+
+# Rust
+target
+
+# Editors
+.idea
+.nova
+
+# OS garbage
+.DS_Store
+
+# Configuration files (may contain sensitive information)
+config.yaml
+config.yml
+*.yaml.local
+*.yml.local

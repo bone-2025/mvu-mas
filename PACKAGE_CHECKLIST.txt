@@ -1,0 +1,32 @@
+项目打包检查清单
+==================
+
+✅ 已完成：
+1. 翻译文件修复
+   - frontend/locales/zh-Hans.json (JSON 格式已修复)
+   - frontend/locales/en.json (JSON 格式已修复)
+
+2. 默认语言配置
+   - frontend/src/i18n.ts: fallbackLng = "zh-Hans"
+   - frontend/index.html: lang = "zh-Hans"
+   - crates/i18n/src/translator.rs: default_locale = "zh-Hans"
+
+3. 前端构建
+   - frontend/dist/ 目录存在
+   - 包含所有翻译文件
+   - manifest.json 正确映射
+
+📦 打包步骤：
+1. 确保前端已构建: cd frontend && npm run build
+2. 构建 Docker 镜像: docker build -t mas:latest .
+3. 生成配置文件: docker run --rm mas:latest config generate > config.yaml
+4. 编辑配置文件，设置数据库 URI 等
+5. 运行容器或使用预构建二进制部署
+
+📋 部署文件：
+- Dockerfile (已存在)
+- frontend/dist/ (前端构建产物)
+- templates/ (模板文件)
+- translations/ (后端翻译)
+- policies/ (需要构建 policy.wasm)
+
